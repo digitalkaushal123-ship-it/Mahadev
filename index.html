@@ -87,7 +87,6 @@
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '3682540538575300');
-  fbq('track', 'PageView');
   </script>
   <!-- End Meta Pixel Code -->
 </head>
@@ -319,13 +318,6 @@
         // Resolves only after the full response body has been received by this browser.
         const apkBlob = await response.blob();
 
-        // Browser Pixel event; eventID matches the server CAPI event for deduplication.
-        if (typeof window.fbq === 'function') {
-          fbq('trackCustom', 'APKDownloadComplete', {
-            content_name: 'Mahadev APK',
-            file_type: 'apk'
-          }, { eventID: downloadId });
-        }
 
         const objectUrl = URL.createObjectURL(apkBlob);
         const link = document.createElement('a');
