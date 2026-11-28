@@ -80,8 +80,6 @@ module.exports = async function handler(req, res) {
 
     const bytes = Buffer.from(await apkResponse.arrayBuffer());
 
-    // Send the matching server event. The browser Pixel uses the same event_id.
-    await sendMetaEvent(req, 'APKDownloadComplete', downloadId);
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
     res.setHeader('Content-Disposition', 'attachment; filename="Mahadev.apk"');
     res.setHeader('Content-Length', String(bytes.length));
